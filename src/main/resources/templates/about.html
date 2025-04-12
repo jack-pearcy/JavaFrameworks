@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stroller Central About</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+
+        p {
+            line-height: 1.6;
+        }
+
+
+         {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>About Us</h1>
+    <p>Welcome to Stroller Central, where we specialize in all needs related to strollers and customer satisfaction.
+        Whether you have children, animals, or even basic hauling needs, we have you covered. All of our products are designed and manufactured in the USA and rigorously safety tested to meet any safety requirements you may have.</p>
+    <a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Go Back</a>
+
+</div>
+</body>
+</html>
