@@ -21,9 +21,6 @@ import javax.validation.Valid;
 
 /**
  *
- *
- *
- *
  */
 @Controller
 public class AddOutsourcedPartController {
@@ -31,26 +28,39 @@ public class AddOutsourcedPartController {
     private ApplicationContext context;
 
     @GetMapping("/showFormAddOutPart")
-    public String showFormAddOutsourcedPart(Model theModel){
-        Part part=new OutsourcedPart();
-        theModel.addAttribute("outsourcedpart",part);
+    public String showFormAddOutsourcedPart(Model theModel) {
+        Part part = new OutsourcedPart();
+        part.setMinInv(2);
+        part.setMaxInv(19);
+        theModel.addAttribute("outsourcedpart", part);
         return "OutsourcedPartForm";
     }
 
     @PostMapping("/showFormAddOutPart")
-    public String submitForm(@Valid @ModelAttribute("outsourcedpart") OutsourcedPart part, BindingResult bindingResult, Model theModel){
-        theModel.addAttribute("outsourcedpart",part);
-        if(bindingResult.hasErrors()){
-            return "OutsourcedPartForm";
-        }
-        else{
-        OutsourcedPartService repo=context.getBean(OutsourcedPartServiceImpl.class);
-        OutsourcedPart op=repo.findById((int)part.getId());
-        if(op!=null)part.setProducts(op.getProducts());
-            repo.save(part);
-        return "confirmationaddpart";}
-    }
+    public String submitForm(@Valid @ModelAttribute("outsourcedpart") OutsourcedPart part, BindingResult bindingResult, Model theModel) {
+        theModel.addAttribute("outsourcedpart", part);
 
+        if (!part.isInvValid()) {
+            bindingResult.rejectValue(
+                    "inv",
+                    "inventory.invalid",
+                    "Inventory must be between "
+                            + part.getMinInv()
+                            + " and "
+                            + part.getMaxInv()
+            );
+        }
+
+        if (bindingResult.hasErrors()) {
+            return "OutsourcedPartForm";
+        } else {
+            OutsourcedPartService repo = context.getBean(OutsourcedPartServiceImpl.class);
+            OutsourcedPart op = repo.findById((int) part.getId());
+            if (op != null) part.setProducts(op.getProducts());
+            repo.save(part);
+            return "confirmationaddpart";
+        }
+    }
 
 
 }

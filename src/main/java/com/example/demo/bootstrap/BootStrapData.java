@@ -89,30 +89,40 @@ public class BootStrapData implements CommandLineRunner {
         wheels.setName("Wheels");
         wheels.setPrice(44.99);
         wheels.setInv(15);
+        wheels.setMinInv(2);
+        wheels.setMaxInv(19);
 
         Part handles = new InhousePart();
         handles.setId(2);
         handles.setName("Handles");
         handles.setPrice(75.99);
         handles.setInv(10);
+        handles.setMinInv(2);
+        handles.setMaxInv(19);
 
         Part console = new InhousePart();
         console.setId(3);
         console.setName("Console");
         console.setPrice(80.00);
         console.setInv(5);
+        console.setMinInv(2);
+        console.setMaxInv(19);
 
         Part cushion = new InhousePart();
         cushion.setId(4);
         cushion.setName("Cushion");
         cushion.setPrice(90.00);
         cushion.setInv(10);
+        cushion.setMinInv(2);
+        cushion.setMaxInv(19);
 
         Part body = new InhousePart();
         body.setId(5);
         body.setName("Body");
         body.setPrice(120.00);
         body.setInv(5);
+        body.setMinInv(2);
+        body.setMaxInv(19);
 
         partSet.add(wheels);
         partSet.add(handles);
