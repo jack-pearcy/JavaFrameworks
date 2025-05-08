@@ -40,15 +40,12 @@ public class AddOutsourcedPartController {
     public String submitForm(@Valid @ModelAttribute("outsourcedpart") OutsourcedPart part, BindingResult bindingResult, Model theModel) {
         theModel.addAttribute("outsourcedpart", part);
 
-        if (!part.isInvValid()) {
-            bindingResult.rejectValue(
-                    "inv",
-                    "inventory.invalid",
-                    "Inventory must be between "
-                            + part.getMinInv()
-                            + " and "
-                            + part.getMaxInv()
-            );
+        if (part.getInv() < part.getMinInv()) {
+            bindingResult.rejectValue("inv", "inventory.tooLow",
+                    "Inventory cannot be less than " + part.getMinInv());
+        } else if (part.getInv() > part.getMaxInv()) {
+            bindingResult.rejectValue("inv", "inventory.tooHigh",
+                    "Inventory cannot exceed " + part.getMaxInv());
         }
 
         if (bindingResult.hasErrors()) {
